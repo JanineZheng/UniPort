@@ -1665,3 +1665,10 @@ th { background: #ecefe5; }
 .guide-next { margin-top: 40px; padding: 24px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; }
 .article-page footer { max-width: 830px; margin: auto; padding: 24px; gap: 16px; }
 @media (max-width: 600px) { .article-page .topbar { padding: 0 18px; } .article-page .brand-logo { width: 120px; } .guide-header-link { max-width: 135px; text-align: right; } .guide-article { padding: 24px 18px 40px; } .batch-help { padding: 18px; } }
+
+/* Task landing pages lead directly to their current converter. */
+.primary.task-start { min-height: 50px; padding: 14px 20px; font-size: 14px; font-weight: 700; text-decoration: none; background: var(--lime); color: var(--ink); border-color: #b0ca58; box-shadow: 0 3px 0 var(--ink); }
+.primary.task-start:hover { background: #c7ef4f; color: var(--ink); }
+.task-start:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+.tool-panel { scroll-margin-top: 20px; }
+.tool-panel:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
