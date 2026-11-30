@@ -154,6 +154,9 @@ export default function App({ path = typeof window === "undefined" ? "/" : windo
   useEffect(() => setInteractive(true), []);
   const zh = p.locale === "zh";
   const t = (cn: string, en: string) => (zh ? cn : en);
+  const taskAction = page.path === "/product-specs-converter" ? t("开始转换商品规格", "Convert product specs")
+    : page.path === "/dimensions-converter" ? t("开始转换尺寸", "Convert dimensions")
+    : page.path === "/cubic-feet-calculator" ? t("计算箱子体积", "Calculate box volume") : null;
   const errorText = (code: string) =>
     errorMessages[code]?.[zh ? 0 : 1] ??
     t("换算失败，请检查输入。", "Conversion failed. Please check your input.");
@@ -332,16 +335,17 @@ export default function App({ path = typeof window === "undefined" ? "/" : windo
               )}
             </p>
             <div className="extension-cta">
+              {taskAction && <a className="primary task-start" href="#converter">{taskAction}<Icon name="arrow" /></a>}
               <a
-                className="primary extension-install"
+                className={taskAction ? "hero-web-link extension-secondary" : "primary extension-install"}
                 href="https://chromewebstore.google.com/detail/hphdocmdhgikhcjniljgdjideefnjbne"
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => sendUsageEvent("extension_store_click", "initial", { tool: active, locale: p.locale, enabled: !extension })}
-                aria-label={t("免费安装 Chrome 插件（在新标签页打开）", "Add to Chrome — Free (opens in a new tab)")}
+                aria-label={taskAction ? t("在 Chrome 侧边栏使用（在新标签页打开）", "Use in Chrome side panel (opens in a new tab)") : t("免费安装 Chrome 插件（在新标签页打开）", "Add to Chrome — Free (opens in a new tab)")}
               >
                 <Icon name="globe" />
-                {t("免费安装 Chrome 插件", "Add to Chrome — Free")}
+                {taskAction ? t("在 Chrome 侧边栏使用", "Use in Chrome side panel") : t("免费安装 Chrome 插件", "Add to Chrome — Free")}
                 <Icon name="arrow" />
               </a>
               {page.path === "/" && <a className="hero-web-link" href="#workspace">{t("直接使用网页版", "Try the web tools")} <Icon name="arrow" /></a>}
@@ -473,7 +477,7 @@ export default function App({ path = typeof window === "undefined" ? "/" : windo
               </p>
             </div>
           </aside>
-          <section className="tool-panel" aria-label={current[p.locale]} onChangeCapture={event => {
+          <section className="tool-panel" id="converter" tabIndex={-1} aria-label={current[p.locale]} onChangeCapture={event => {
             if (!ownsMeasurement) return;
             const element = event.target as HTMLInputElement;
             if (element.tagName === "SELECT" || element.type === "radio") measurement.adjusted();
