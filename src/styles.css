@@ -1672,3 +1672,17 @@ th { background: #ecefe5; }
 .task-start:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
 .tool-panel { scroll-margin-top: 20px; }
 .tool-panel:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+
+/* Direct discovery of the existing workflow guides from the homepage. */
+.task-guides { margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--border); }
+.task-guides h2 { font-size: 28px; line-height: 1.25; letter-spacing: -.8px; margin: 6px 0 12px; }
+.task-guides-intro { color: var(--text-secondary); margin: 0 0 22px; }
+.task-guide-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.task-guide-card { display: flex; flex-direction: column; padding: 22px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); color: var(--ink); text-decoration: none; }
+.task-guide-card h3 { font-size: 19px; line-height: 1.35; margin: 0 0 12px; }
+.task-guide-card p { margin: 0 0 22px; color: var(--text-secondary); line-height: 1.8; }
+.task-guide-card span { display: flex; align-items: center; gap: 8px; margin-top: auto; font-size: 12px; font-weight: 650; color: var(--result-ink); }
+.task-guide-card .icon { width: 16px; height: 16px; }
+.task-guide-card:hover { border-color: #a3be4c; background: #f3f7e9; }
+.task-guide-card:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+@media (max-width: 720px) { .task-guide-grid { grid-template-columns: 1fr; } .task-guide-card { padding: 20px; } }
