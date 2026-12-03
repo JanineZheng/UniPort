@@ -20,6 +20,7 @@ import ExtensionPreview from "./components/ExtensionPreview";
 import BatchSpecsHelp from "./components/BatchSpecsHelp";
 import DimensionsHelp from "./components/DimensionsHelp";
 import BoxVolumeHelp from "./components/BoxVolumeHelp";
+import TaskGuides from "./components/TaskGuides";
 import { pages, pageFor } from "./config/pages";
 
 import ToolNavigation from "./components/ToolNavigation";
@@ -900,6 +901,7 @@ export default function App({ path = typeof window === "undefined" ? "/" : windo
             {active === "currency" && <CurrencyTool key={`${source.currency}-${target.currency}`} source={source.currency} target={target.currency} zh={zh} precision={p.precision} copy={copy} measure={!extension} />}
           </section>
         </div>
+        {!extension && page.path === "/" && <TaskGuides zh={zh} />}
         <section className="learn-section" aria-label={t("换算指南", "Conversion guide")}>
           <div><p className="eyebrow">A LITTLE CONTEXT</p><h2>{t("怎么算，一眼明白。", "Know what you’re calculating.")}</h2><p>{t("先选工具，再输入数据；结果随输入自动更新。", "Choose a tool, enter your numbers and get an instant result.")}</p></div>
           <div className="guide-grid"><article><h3>{t("计算方法", "How it works")}</h3><p>{page.formula}</p><code>{page.example}</code></article><article><h3>{active === "currency" ? t("参考汇率可以用于结算吗？", "Is this a settlement quote?") : active === "specs" ? t("复制后还需要检查什么？", "What should I check before publishing?") : t("结果可以直接用吗？", "Can I use these results in a listing?")}</h3><p>{active === "currency" ? t("仅供估算，不包含银行点差、手续费或支付平台加价。请以实际成交报价为准。", "For estimates only. Bank spreads, fees and payment-provider markups are excluded. Use your provider’s actual transaction quote for settlement.") : active === "specs" ? t("确认原始单位、长宽高顺序与商品或包装的测量口径。输出为带单位的英文文本；请按目标平台字段要求填写。", "Check source units, dimension order and whether the measurements describe the product or its packaging. The output is English text with units; follow the destination’s field requirements.") : t("可以。复制尺寸或英文规格时会带上单位。小数位只影响显示；发布前请确认原始尺寸与单位。", "Yes. Copied dimensions and product specifications include units. Decimal places affect display only. Check source measurements and units before publishing.")}</p><h3>{t("需要账号吗？", "Do I need an account?")}</h3><p>{t("不需要。换算在浏览器内进行，不上传输入数据。", "No. Calculations run in your browser. Your input is not uploaded.")}</p></article></div>
